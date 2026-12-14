@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbe6df">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Для Алисы ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="unwrap.css">
+<main>
+ <div class="dedication"><span>Для самой лучшей девочки на свете</span></div>
+ <h1>С Новым годом,<span>Принцесса!</span></h1>
+ <p class="intro">Я приготовил для тебя три сюрприза.<br>С какого начнёшь?</p>
+ <div class="choices">
+  <button data-item="letter"><i></i>Письмо</button>
+  <button data-item="heart"><i></i>Комплименты</button>
+  <button data-item="gift"><i></i>Подарок</button>
+ </div>
+ <div class="ornament" aria-hidden="true">♡</div>
+</main>
+<dialog aria-labelledby="title">
+ <button class="close" aria-label="Закрыть" autofocus>×</button>
+ <i></i><h2 id="title"></h2>
+ <section id="unwrap" hidden>
+  <button id="box" aria-label="Распаковать подарок" aria-describedby="hint">
+   <span class="base"></span>
+   <span class="lid"></span>
+   <svg viewBox="0 0 300 260" aria-hidden="true">
+    <defs>
+     <linearGradient id="silk" x2=".24" y2="1">
+      <stop stop-color="#b44b64"/><stop offset=".18" stop-color="#ffc7ca"/><stop offset=".38" stop-color="#ed8f9b"/><stop offset=".78" stop-color="#bd536d"/><stop offset="1" stop-color="#90334e"/>
+     </linearGradient>
+     <linearGradient id="fold" x2="0" y2="1"><stop stop-color="#7f203e"/><stop offset="1" stop-color="#ffabb0"/></linearGradient>
+     <g id="loop" stroke="#ffd4bc" stroke-width=".8">
+      <path d="M150 80 Q105 106 86 166 L74 148 51 149 Q80 100 149 71Z" fill="url(#silk)"/>
+      <path d="M150 77 C125 51 83 2 62 26 Q35 65 55 81 Q67 96 150 85Z" fill="url(#silk)"/>
+      <path d="M144 82 Q87 57 58 74 C41 91 119 92 144 82Z" fill="url(#fold)"/>
+     </g>
+    </defs>
+    <g class="left"><use href="#loop"/></g>
+    <g class="right"><use href="#loop" transform="translate(300 0) scale(-1 1)"/></g>
+    <rect class="knot" x="130" y="58" width="40" height="42" rx="12" fill="url(#silk)" stroke="#ffdbbd"/>
+   </svg>
+  </button>
+  <p id="hint">Потяни за бантик или нажми на коробку</p>
+ </section>
+ <button id="voucher" hidden aria-label="Перевернуть подарочную карту" aria-pressed="false" aria-describedby="front">
+  <img id="front" src="princess.png" alt="Моей принцессе — подарочный сертификат в «Золотое Яблоко»">
+  <span id="back" aria-hidden="true">
+   <b>номер карты</b>
+   <span class="number">XXXX XXXXX XXXXX XXXXX</span>
+   <span class="cvc"><small>cvc</small>XXX</span>
+  </span>
+ </button>
+ <div id="sparks" aria-hidden="true"></div>
+ <div id="copy" aria-live="polite"></div>
+ <button id="next" class="cta" hidden>Ещё один ♡</button>
+ <a class="cta" id="card" target="_blank" rel="noopener noreferrer" hidden>Забрать подарок ↗</a>
+</dialog>
+<script src="gift.js"></script>
+<script src="app.js"></script>
+<script src="unwrap.js"></script>
+</html>
+

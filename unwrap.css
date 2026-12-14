@@ -1,0 +1,55 @@
+dialog[data-item=gift]{overflow-x:hidden;background:radial-gradient(ellipse at center,#fffdf5,#fff4ed)}
+dialog[data-item=gift] i{display:none}
+#box{display:block;position:relative;width:min(100%,310px,44svh);aspect-ratio:300/260;margin:24px auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:grab;--satin:linear-gradient(90deg,#af455e,#f998a5 12%,#ffc3c4 30%,#e88091 72%,#af475d)}
+#box>*{pointer-events:none;position:absolute}
+.base,.lid{border:1px solid #df9887;border-radius:6px;background:linear-gradient(95deg,#efada0,#ffdfce 22%,#ffd1c2 68%,#efac9f);box-shadow:inset 0 2px 3px #fff9,0 16px 21px -10px #93414166}
+.base{inset:38% 14% 6%;transform-origin:bottom}
+.lid{inset:31% 11% 52%;box-shadow:inset 0 2px 4px #fff9,0 6px 8px #87382d50}
+.base:before,.lid:before{content:'';position:absolute;inset:0 calc(50% - 7%);background:var(--satin);border-inline:1px solid #ffdcad}
+#box svg{inset:0;width:100%;overflow:visible;filter:drop-shadow(0 5px 3px #72311f45);transform:translate(var(--x,0),var(--y,0))}
+.drag{cursor:grabbing!important}
+.drag .base{transform:scale(.985)}
+.left,.right,.knot{transform-origin:150px 80px}
+.right{--side:1}.left{--side:-1}
+.opening .left,.opening .right{animation:untie .48s ease-in both}
+.opening .knot{animation:vanish .28s both}
+.opening .lid{animation:lift .55s .28s both}
+.opening .base{animation:sink .38s .52s both}
+#hint{font:17px/1.5 Georgia;color:#844454;text-wrap:balance}
+#voucher{position:relative;width:min(100%,340px);margin:22px auto 10px;aspect-ratio:1582/994;border-radius:12px;animation:rise .65s both;perspective:950px;container-type:inline-size}
+#voucher:not([hidden]){display:block}
+#front,#back{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;box-shadow:0 12px 24px -11px #b763454a;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .62s cubic-bezier(.4,0,.2,1);pointer-events:none}
+#front{transform:rotateY(0deg)}
+#back{transform:rotateY(180deg);background:white;border:1px solid #dedede;text-align:left;color:#111;font:4cqw Arial,sans-serif;letter-spacing:.11em}
+#back b,#back .cvc{position:absolute;left:7%}
+#back b{top:9%;letter-spacing:normal}
+#back .number{position:absolute;top:39%;height:18%;inset-inline:0;display:flex;align-items:center;padding-left:7%;background:#f5f5f5;white-space:pre}
+#back .cvc{bottom:7%}
+#back small{display:block;font:600 2.8cqw Arial;color:#777;letter-spacing:.14em;margin-bottom:1cqw}
+#voucher[aria-pressed=true] #front{transform:rotateY(-180deg)}
+#voucher[aria-pressed=true] #back{transform:rotateY(0deg)}
+#voucher:after{pointer-events:none;border-radius:inherit;background-size:300% 100% !important}
+#voucher[aria-pressed=true]:after{visibility:hidden}
+#voucher:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff8,transparent 65%);animation:shine 1.4s .2s both}
+#sparks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#sparks span{position:absolute;inset:0;display:grid;place-items:center;color:#e3a328;text-shadow:0 0 5px #fff;animation:spark 1.15s both}
+#sparks span:nth-child(odd){color:#fff3ae}
+@keyframes untie{to{transform:translateX(calc(var(--side)*148px)) rotate(calc(var(--side)*38deg)) scale(1.3,.15);opacity:0}}
+@keyframes vanish{to{transform:scale(0);opacity:0}}
+@keyframes lift{30%{transform:translateY(6px)}to{transform:translate(18%,-240%) rotate(18deg);opacity:0}}
+@keyframes sink{to{transform:translateY(36%) scale(.8);opacity:0}}
+@keyframes rise{from{transform:translateY(75px) scale(.72) rotate(-7deg);opacity:0}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes spark{0%{opacity:0}15%{opacity:1}55%{transform:translate(var(--dx),calc(var(--dy)*.52)) rotate(90deg)}100%{transform:translate(var(--dx),20%) rotate(200deg);opacity:0}}
+@media(max-height:500px){
+dialog[data-item=gift]{padding:16px 26px;width:min(90vw,640px)}
+dialog[data-item=gift] h2{font-size:29px}
+#box{margin:5px auto;width:42svh}
+#voucher{float:left;width:43%;margin:12px 16px 0 0}
+
+dialog[data-item=gift] #copy{font-size:16px}
+dialog[data-item=gift] .cta{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){#box *,#voucher,#voucher:after,#sparks span{animation:none!important}#voucher:after{display:none}}
+
+
