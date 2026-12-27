@@ -16,10 +16,16 @@ dialog[data-item=gift] i{display:none}
 .opening .lid{animation:lift .55s .28s both}
 .opening .base{animation:sink .38s .52s both}
 #hint{font:17px/1.5 Georgia;color:#844454;text-wrap:balance}
-#voucher{position:relative;width:min(100%,340px);margin:22px auto 10px;aspect-ratio:1582/994;border-radius:12px;animation:rise .65s both;perspective:950px;container-type:inline-size}
+.voucher-wrap{width:min(100%,340px);margin:22px auto 10px}
+.voucher-wrap:has(#voucher[hidden]){display:none}
+.flip-hint{display:block;margin-top:11px;font:11px/1.4 Arial,sans-serif;color:#947c74;text-wrap:balance}
+#voucher[hidden]+.flip-hint{display:none}
+#voucher{position:relative;width:100%;aspect-ratio:1582/994;border-radius:12px;animation:rise .65s both;perspective:950px;container-type:inline-size}
 #voucher:not([hidden]){display:block}
 #front,#back{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;box-shadow:0 12px 24px -11px #b763454a;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:transform .62s cubic-bezier(.4,0,.2,1);pointer-events:none}
 #front{transform:rotateY(0deg)}
+#front .design{display:block;width:100%;height:100%;border-radius:inherit}
+#front .brand{position:absolute;width:32%;right:4%;bottom:6%}
 #back{transform:rotateY(180deg);background:white;border:1px solid #dedede;text-align:left;color:#111;font:4cqw Arial,sans-serif;letter-spacing:.11em}
 #back b,#back .cvc{position:absolute;left:7%}
 #back b{top:9%;letter-spacing:normal}
@@ -28,6 +34,8 @@ dialog[data-item=gift] i{display:none}
 #back small{display:block;font:600 2.8cqw Arial;color:#777;letter-spacing:.14em;margin-bottom:1cqw}
 #voucher[aria-pressed=true] #front{transform:rotateY(-180deg)}
 #voucher[aria-pressed=true] #back{transform:rotateY(0deg)}
+#voucher #front,#voucher #back{transition:transform .62s ease-in-out,visibility 0s linear .31s}
+#voucher[aria-pressed=false] #back,#voucher[aria-pressed=true] #front{visibility:hidden}
 #voucher:after{pointer-events:none;border-radius:inherit;background-size:300% 100% !important}
 #voucher[aria-pressed=true]:after{visibility:hidden}
 #voucher:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#fff8,transparent 65%);animation:shine 1.4s .2s both}
@@ -45,7 +53,7 @@ dialog[data-item=gift] i{display:none}
 dialog[data-item=gift]{padding:16px 26px;width:min(90vw,640px)}
 dialog[data-item=gift] h2{font-size:29px}
 #box{margin:5px auto;width:42svh}
-#voucher{float:left;width:43%;margin:12px 16px 0 0}
+.voucher-wrap{float:left;width:43%;margin:12px 16px 0 0}
 
 dialog[data-item=gift] #copy{font-size:16px}
 dialog[data-item=gift] .cta{margin-top:10px}

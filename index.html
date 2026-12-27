@@ -45,14 +45,20 @@
   </button>
   <p id="hint">Потяни за бантик или нажми на коробку</p>
  </section>
+ <div class="voucher-wrap">
  <button id="voucher" hidden aria-label="Перевернуть подарочную карту" aria-pressed="false" aria-describedby="front">
-  <img id="front" src="princess.png" alt="Моей принцессе — подарочный сертификат в «Золотое Яблоко»">
+  <span id="front">
+   <img class="design" src="princess.png" alt="Моей принцессе — подарочный сертификат в «Золотое Яблоко»">
+   <img class="brand" src="goldapple.svg" alt="">
+  </span>
   <span id="back" aria-hidden="true">
    <b>номер карты</b>
    <span class="number">XXXX XXXXX XXXXX XXXXX</span>
    <span class="cvc"><small>cvc</small>XXX</span>
   </span>
  </button>
+ <small class="flip-hint">Нажми на карточку, чтобы перевернуть</small>
+ </div>
  <div id="sparks" aria-hidden="true"></div>
  <div id="copy" aria-live="polite"></div>
  <button id="next" class="cta" hidden>Ещё один ♡</button>
