@@ -1,0 +1,69 @@
+name: Купоны 2027
+on:
+  workflow_dispatch:
+    inputs:
+      coupon:
+        description: Выбери код с экрана Алисы
+        required: true
+        type: choice
+        options:
+          - Проверка без списания
+          - "01-1 · Поход в кино"
+          - "01-2 · Поход в кино"
+          - "02-1 · Вечер по твоим правилам"
+          - "02-2 · Вечер по твоим правилам"
+          - "02-3 · Вечер по твоим правилам"
+          - "03-1 · Исполнение маленького желания"
+          - "03-2 · Исполнение маленького желания"
+          - "04-1 · Свидание-сюрприз"
+          - "04-2 · Свидание-сюрприз"
+          - "05-1 · Совместный мастер-класс"
+          - "06-1 · Поездка в другой город"
+          - "07-1 · Парк аттракционов"
+          - "08-1 · Поход в SPA"
+          - "09-1 · Романтический ужин"
+          - "09-2 · Романтический ужин"
+          - "10-1 · День без слова «нет»"
+          - "11-1 · Летний пикник"
+permissions:
+  contents: write
+concurrency:
+  group: coupons-2027
+  cancel-in-progress: false
+jobs:
+  redeem:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Проверить код и сохранить остаток
+        uses: actions/github-script@v8
+        env:
+          COUPON: ${{ inputs.coupon }}
+        with:
+          script: |
+            const params = {...context.repo, path:'redeemed.json'};
+            const {data} = await github.rest.repos.getContent({...params, ref:'main'});
+            const log = JSON.parse(Buffer.from(data.content,'base64'));
+            const code = process.env.COUPON.split(' ')[0];
+            const limits = {"10":1,"11":1,"01":2,"02":3,"03":2,"04":2,"05":1,"06":1,"07":1,"08":1,"09":2};
+            const used = {};
+            function check(value) {
+              const id = value.slice(0,2);
+              const n = (used[id] || 0) + 1;
+              if (!Object.hasOwn(limits,id) || value !== id+'-'+n || n > limits[id])
+                throw Error('Код недоступен. Обнови остаток на сайте.');
+              used[id] = n;
+              return id;
+            }
+            for (const entry of log) {
+              if (check(entry.code) !== entry.id) throw Error('Ошибка журнала');
+            }
+            if (code === 'Проверка') return core.info('Журнал проверен. Без списания.');
+            const id = check(code);
+            log.push({code,id,time:Date.now()});
+            await github.rest.repos.createOrUpdateFileContents({
+              ...params, branch:'main', sha:data.sha, message:'Redeem '+code,
+              content:Buffer.from(JSON.stringify(log,null,2)+'\n').toString('base64')
+            });
+            core.info('Купон '+code+' принят. Осталось в серии: '+(limits[id]-used[id]));
