@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Купоны для Принцессы ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="surprises.css">
+</head>
+<body class="coupons">
+<main>
+<div class="dedication">2027</div>
+<h1>Купоны <span>для Принцессы</span></h1>
+<p class="meter" id="total" aria-live="polite"></p>
+<p class="lead">Выбери купон и покажи его мне ♡</p>
+<div id="tickets"></div>
+<p class="meter" id="status" role="status"></p>
+<button id="refresh" class="subtle" onclick="requestState('read')">Обновить остаток</button>
+<button id="history" class="subtle" hidden>История купонов</button>
+</main>
+<dialog aria-labelledby="ticketTitle">
+<button class="close" aria-label="Закрыть">×</button>
+<div class="eyebrow">Купон · 2027</div>
+<h2 id="ticketTitle"></h2>
+<div id="message"></div>
+<button class="cta" id="use"></button>
+<button class="cancel">Отмена</button>
+</dialog>
+<script src="sync.js"></script><script src="coupons.js"></script>
+</body>
+</html>

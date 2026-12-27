@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Наше звёздное небо ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="surprises.css">
+</head>
+<body class="stars">
+<main>
+<div class="dedication">Алисе · 2027</div>
+<h1>Наше <span>звёздное небо</span></h1>
+<p class="lead">Коснись звезды, чтобы открыть пожелание</p>
+<div id="sky"><svg viewBox="0 0 360 310" aria-hidden="true"></svg></div>
+<p class="meter" aria-live="polite"></p>
+<button class="finale" hidden>Открыть последнее послание ♡</button>
+</main>
+<dialog aria-labelledby="wishTitle">
+<button class="close" aria-label="Закрыть" autofocus>×</button>
+<div class="gem">✦</div><h2 id="wishTitle"></h2>
+<p id="wish"></p><button class="cta" id="return">К звёздам</button>
+</dialog><script src="stars.js"></script>
+</body>
+</html>

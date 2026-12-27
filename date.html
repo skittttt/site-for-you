@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Рулетка свиданий ♡</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="surprises.css">
+</head>
+<body class="date">
+<main>
+<div class="dedication">Только для двоих</div>
+<h1>Рулетка <span>свиданий</span></h1>
+<p class="lead" id="advice">Шесть свиданий. Одна попытка.</p>
+<div class="wheel"><div class="arrow"></div><svg id="disk" viewBox="-180 -180 360 360" aria-label="Шесть вариантов свидания"></svg><div class="hub">♥</div></div>
+<p class="meter" role="status" id="status"></p>
+<button class="cta" id="spin" disabled>Крутить колесо</button>
+<section id="result" hidden aria-live="polite"><h2></h2><p class="lead">Выбирай дату, а остальное я беру на себя ♡</p></section>
+</main>
+<dialog><h2>Готова?</h2><p>Колесо можно запустить только один раз. Узнаем, куда мы пойдём?</p>
+<button class="cta" id="yes">Да, крутим!</button><button class="cancel">Попозже</button></dialog>
+<script src="sync.js"></script><script src="date.js"></script>
+</body>
+</html>
