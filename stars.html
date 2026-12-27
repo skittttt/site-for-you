@@ -11,9 +11,19 @@
 </head>
 <body class="stars">
 <main>
-<div class="dedication">Алисе · 2027</div>
+<svg aria-hidden="true" width="116" height="32" viewBox="0 0 116 32" fill="#ffda99" style="filter:drop-shadow(0 0 5px #ffc96a55)">
+ <defs>
+  <linearGradient id="trail"><stop stop-color="#ffdc99" stop-opacity="0"/><stop offset="1" stop-color="#ffdc99"/></linearGradient>
+  <path id="glint" d="M0 -6Q.6 -.7 4 0Q.6 .7 0 6Q-.6 .7 -4 0Q-.6 -.7 0 -6"/>
+ </defs>
+ <path fill="url(#trail)" d="M5 30Q42 2 76 12Q42 6 5 30M19 31Q46 10 71 15Q45 13 19 31"/>
+ <use href="#glint" transform="translate(80 14) rotate(15) scale(2.15)"/>
+ <use href="#glint" transform="translate(96 23) scale(.8)"/>
+ <use href="#glint" transform="translate(40 8) scale(.6)"/>
+ <circle cx="23" cy="12" r="1"/><circle cx="61" cy="23" r="1.2"/><circle cx="102" cy="8" r="1"/>
+</svg>
 <h1>Наше <span>звёздное небо</span></h1>
-<p class="lead">Коснись звезды, чтобы открыть пожелание</p>
+<p class="lead">Коснись звезды, чтобы открыть<br>пожелание на 2027 год</p>
 <div id="sky"><svg viewBox="0 0 360 310" aria-hidden="true"></svg></div>
 <p class="meter" aria-live="polite"></p>
 <button class="finale" hidden>Открыть последнее послание ♡</button>
