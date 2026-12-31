@@ -61,3 +61,9 @@ dialog[data-item=gift] .cta{margin-top:10px}
 @media(prefers-reduced-motion:reduce){#box *,#voucher,#voucher:after,#sparks span{animation:none!important}#voucher:after{display:none}}
 
 
+
+#december{margin:18px auto 0;max-width:320px;font:20px/1.4 Georgia,serif;text-wrap:balance}
+.date-field{margin:20px auto 0;display:flex;align-items:center;justify-content:center;gap:12px;color:#843c50;font-size:23px}
+#day{border:1px solid #dcb3a6;background:#fffaf6;color:inherit;padding:10px 12px;border-radius:14px;font:20px Georgia,serif;min-width:94px;text-align:center}
+#date-note:not(:empty){font:16px/1.4 Georgia;color:#91364a;margin-top:16px}
+#december button:disabled{opacity:.55;cursor:default}

@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Для Алисы ♡</title>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="unwrap.css">
+<link rel="stylesheet" href="unwrap.css?v=2">
 <main>
  <div class="dedication"><span>Для самой лучшей девочки на свете</span></div>
  <h1>С Новым годом,<span>Принцесса!</span></h1>
@@ -45,6 +45,12 @@
   </button>
   <p id="hint">Потяни за бантик или нажми на коробку</p>
  </section>
+ <form id="december" hidden>
+  <label for="day">Чтобы получить подарок, выбери нашу главную дату декабря</label>
+  <div class="date-field"><select id="day" required><option value="" disabled selected>День</option></select> декабря</div>
+  <p id="date-note" role="status"></p>
+  <button class="cta" type="submit" disabled>Подтвердить выбор</button>
+ </form>
  <div class="voucher-wrap">
  <button id="voucher" hidden aria-label="Перевернуть подарочную карту" aria-pressed="false" aria-describedby="front">
   <span id="front">
@@ -62,10 +68,10 @@
  <div id="sparks" aria-hidden="true"></div>
  <div id="copy" aria-live="polite"></div>
  <button id="next" class="cta" hidden>Ещё один ♡</button>
- <a class="cta" id="card" target="_blank" rel="noopener noreferrer" hidden>Забрать подарок ↗</a>
+ 
 </dialog>
-<script src="gift.js"></script>
-<script src="app.js"></script>
-<script src="unwrap.js"></script>
+<script src="gift.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script src="unwrap.js?v=2"></script>
 </html>
 

@@ -18,7 +18,6 @@ const notes = [
 const dialog = document.querySelector('dialog');
 const copy = document.querySelector('#copy');
 const next = document.querySelector('#next');
-const card = document.querySelector('#card');
 let index = 0;
 function paragraph(text, style = '') {
   const p = document.createElement('p');
@@ -39,21 +38,6 @@ function showNote() {
   index = (index + 1) % notes.length;
   next.textContent = index ? 'Ещё один ♡' : 'Прочитать сначала';
 }
-async function reveal() {
-  paragraph('Выбирай, что тебе по душе, моя Принцесса ♡');
-  if (!window.sealedGift || !location.hash) return;
-  try {
-    const bytes = s => Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')), c => c.charCodeAt(0));
-    const key = await crypto.subtle.importKey('raw',bytes(location.hash.slice(1)),'AES-GCM',false,['decrypt']);
-    const {iv,data} = window.sealedGift;
-    const url = new URL(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,bytes(data))));
-    if (url.protocol !== 'https:') throw Error();
-    card.href = url.href;
-    if (dialog.dataset.item === 'gift') card.hidden = false;
-  } catch {
-    if (dialog.dataset.item === 'gift') paragraph('Ссылка не открылась. Напиши мне, я пришлю сертификат лично ♡');
-  }
-}
 document.querySelectorAll('.choices button').forEach(button => {
   button.onclick = () => {
     const item = button.dataset.item;
@@ -62,7 +46,6 @@ document.querySelectorAll('.choices button').forEach(button => {
     document.querySelector('#title').textContent = {letter:'Принцесса,',heart:'Знаешь…',gift:'Это тебе!'}[item];
     copy.replaceChildren();
     next.hidden = item !== 'heart';
-    card.hidden = true;
     if (item === 'letter') {
       letter.forEach(line => paragraph(line));
       paragraph('Тебя.','signature');
